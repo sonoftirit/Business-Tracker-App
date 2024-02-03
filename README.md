@@ -1,10 +1,53 @@
 # My Personal Project
 
-## A subtitle
+## What will the application do?
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
+The Business Tracker App is designed to simplify inventory and financial management for online marketplace businesses.
+Its primary features include:
 
-An example of text with **bold** and *italic* fonts.  
+- **Inventory Management**: Allows for adding and removing products, complete with details like purchase and selling prices, 
+facilitating up-to-date stock monitoring.
+
+- **Sales Tracking**: Records sales data, including sale status, price, and payment method (cash or e-transfer), enabling 
+detailed transaction tracking.
+
+- **Financial Overview**: Calculates profits by comparing purchase and selling prices, tracks earnings and expenses, 
+and provides a current account balance to offer a clear financial status of the business.
+
+- **Payment Method Insights**: Keeps track of how payments are received, aiding in financial reconciliation and customer 
+payment preference analysis. 
+
+
+## Who will use it?
+
+By integrating these functionalities, the app aims to improve operational efficiency and
+financial clarity for small to medium-sized business owners in the online marketplace sector. Including me as an 
+owner of a small facebook marketplace business.
+
+
+## Why is this project of interest to you?
+
+I am drawn to this project due to its direct relevance to my interests and its potential to address a personal need. 
+Operating a small business on Facebook Marketplace, I've encountered firsthand the challenges of managing inventory and
+finances effectively. This Business Tracker App represents a solution tailored to my experience, promising to streamline
+these aspects significantly. It combines my passion for technology with my entrepreneurial spirit, offering a practical
+tool that enhances my business operations and potentially serves others in similar situations. Furthermore, it presents 
+an exciting opportunity for professional growth by applying and expanding my Java programming skills in a real-world context.
+
+## *User Story*
+
+- **Adding a Product to Inventory**:
+As a user, I want to be able to add a product to my inventory with details such as product name, purchase price, 
+selling price, and initial status (e.g., Available) so I can keep track of all items I plan to sell.
+
+- **Viewing Inventory List (Viewing a List of Items)**:
+As a user, I want to be able to view a list of all products in my inventory, including their names, prices, and statuses, 
+so I can easily manage and assess my current stock.
+- **Recording a Sale and Updating Financials**:
+As a user, I want to be able to mark a product as sold, record the selling price, and specify the payment method 
+(cash or e-transfer) so that the app can automatically update my profit and account balance based on this sale.
+- **Analyzing Financial Summary**:
+As a user, I want to be able to view a financial summary of my business, including total earnings, total expenses, 
+and current balance, to understand the financial health of my business at any given time.
+
+  
