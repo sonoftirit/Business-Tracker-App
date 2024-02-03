@@ -1,4 +1,4 @@
-# My Personal Project
+# Business Tracker App
 
 ## What will the application do?
 
