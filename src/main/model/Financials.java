@@ -58,11 +58,11 @@ public class Financials {
     //profit, and current balance.
 
     public String getFinancialSummary() {
-        return "Financial Summary:\n" +
-                "Total Earnings: $" + String.format("%.2f", totalEarnings) + "\n" +
-                "Total Expenses: $" + String.format("%.2f", totalExpenses) + "\n" +
-                "Total Profit: $" + String.format("%.2f", totalProfit) + "\n" +
-                "Current Balance: $" + String.format("%.2f", getCurrentBalance());
+        return "Financial Summary:\n"
+                + "Total Earnings: $" + String.format("%.2f", totalEarnings) + "\n"
+                + "Total Expenses: $" + String.format("%.2f", totalExpenses) + "\n"
+                + "Total Profit: $" + String.format("%.2f", totalProfit) + "\n"
+                + "Current Balance: $" + String.format("%.2f", getCurrentBalance());
     }
 
 

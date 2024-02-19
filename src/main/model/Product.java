@@ -42,8 +42,8 @@ public class Product {
     }
 
 
-     //MODIFIES: this
-     //EFFECTS: Sets the availability of the product to the specified value.
+    //MODIFIES: this
+    //EFFECTS: Sets the availability of the product to the specified value.
     public void setAvailable(boolean available) {
         isAvailable = available;
     }
@@ -79,12 +79,12 @@ public class Product {
     //selling price, and availability status.
     @Override
     public String toString() {
-        return "Product{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", purchasePrice=" + purchasePrice +
-                ", sellingPrice=" + sellingPrice +
-                ", isAvailable=" + (isAvailable ? "Available" : "Not Available") +
-                '}';
+        return "Product{"
+                + "id=" + id
+                + ", name='" + name + '\''
+                + ", purchasePrice=" + purchasePrice
+                + ", sellingPrice=" + sellingPrice
+                + ", isAvailable=" + (isAvailable ? "Available" : "Not Available")
+                + '}';
     }
 }
