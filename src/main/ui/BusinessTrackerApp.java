@@ -11,6 +11,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Scanner;
 
+// represents BusinessTrackerApp application
 public class BusinessTrackerApp {
     private static final String JSON_STORE = "./data/businessTrackerApp.json";
     private Scanner scanner;
@@ -28,7 +29,10 @@ public class BusinessTrackerApp {
         runBusinessTrackerApp();
     }
 
+    //EFFECTS: Main loop of the application, displays options and processes user input until the user exits.
+    // runs the application
     private void runBusinessTrackerApp() {
+        System.out.println("Welcome to Business Tracker App!");
         boolean keepRunning = true;
         String command;
 
@@ -51,6 +55,8 @@ public class BusinessTrackerApp {
         System.out.println("Exiting Business Tracker App...");
     }
 
+
+    // EFFECTS: Displays the menu options to the user.
     private void displayMenu() {
         System.out.println("\nSelect from:");
         System.out.println("1 - Add a product");
@@ -83,6 +89,9 @@ public class BusinessTrackerApp {
         }
     }
 
+
+    //MODIFIES: this.inventory, this.financials
+    //EFFECTS: Prompts user to add a product, updates inventory and financial records accordingly.
     private void addProduct() {
         System.out.print("Enter product name: ");
         String name = scanner.next();
@@ -96,6 +105,8 @@ public class BusinessTrackerApp {
         System.out.println("Product added successfully.");
     }
 
+    //MODIFIES: this.inventory, this.financials
+    //EFFECTS: Prompts user to record a sale, updates inventory and financial records accordingly.
     private void recordSale() {
         System.out.print("Enter product ID: ");
         int productId = scanner.nextInt();
@@ -112,6 +123,7 @@ public class BusinessTrackerApp {
         }
     }
 
+    //EFFECTS: Displays all available products in the inventory.
     private void viewInventory() {
         System.out.println("Available Products:");
         for (Product product : inventory.getAvailableProducts()) {
@@ -119,6 +131,7 @@ public class BusinessTrackerApp {
         }
     }
 
+    //EFFECTS: Displays a summary of financial records.
     private void viewFinancialSummary() {
         System.out.println(financials.getFinancialSummary());
     }
