@@ -1,6 +1,10 @@
 package model;
 
-public class Product {
+import org.json.JSONObject;
+import persistence.Writable;
+
+
+public class Product implements Writable {
     private static int nextProductId = 1; // Tracks the next available product ID automatically
     private int id;   // Unique identifier for each product
     private String name;  // Name of the product
@@ -86,5 +90,16 @@ public class Product {
                 + ", sellingPrice=" + sellingPrice
                 + ", isAvailable=" + (isAvailable ? "Available" : "Not Available")
                 + '}';
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("id", id);
+        json.put("name", name);
+        json.put("purchasePrice", purchasePrice);
+        json.put("sellingPrice", sellingPrice);
+        json.put("isAvailable", isAvailable);
+        return json;
     }
 }

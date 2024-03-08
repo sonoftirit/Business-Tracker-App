@@ -1,10 +1,14 @@
 package model;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
+
 import java.util.ArrayList;
 import java.util.List;
 
 // represents an financial part of the app having Earnings, Expenses and Profit in (Dollars)
-public class Financials {
+public class Financials implements Writable {
     private List<Sale> sales;
     private double totalEarnings; // total Earnings that earned
     private double totalExpenses; // total spendings on products
@@ -63,6 +67,20 @@ public class Financials {
                 + "Total Expenses: $" + String.format("%.2f", totalExpenses) + "\n"
                 + "Total Profit: $" + String.format("%.2f", totalProfit) + "\n"
                 + "Current Balance: $" + String.format("%.2f", getCurrentBalance());
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        JSONArray salesArray = new JSONArray();
+        for (Sale sale : sales) {
+            salesArray.put(sale.toJson());
+        }
+        json.put("sales", salesArray);
+        json.put("totalEarnings", totalEarnings);
+        json.put("totalExpenses", totalExpenses);
+        json.put("totalProfit", totalProfit);
+        return json;
     }
 
 

@@ -1,9 +1,15 @@
 package model;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
+
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class Inventory {
+
+public class Inventory implements Writable {
     private List<Product> products;
 
     // CONSTRUCTS an empty list for inventory
@@ -83,6 +89,17 @@ public class Inventory {
             }
         }
         return false;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        JSONArray productsArray = new JSONArray();
+        for (Product product : products) {
+            productsArray.put(product.toJson());
+        }
+        json.put("products", productsArray);
+        return json;
     }
 
 

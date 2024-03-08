@@ -1,108 +1,117 @@
 package ui;
 
-import model.*;
+import model.Financials;
+import model.Inventory;
+import model.Product;
+import model.Sale;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 
-import java.util.Scanner;
-
-// BusinessTrackerApp
 public class BusinessTrackerApp {
+    private static final String JSON_STORE = "./data/businessTrackerApp.json";
+    private Scanner scanner;
     private Inventory inventory;
     private Financials financials;
-    private Scanner scanner;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     public BusinessTrackerApp() {
+        scanner = new Scanner(System.in);
         inventory = new Inventory();
         financials = new Financials();
-        scanner = new Scanner(System.in);
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
+        runBusinessTrackerApp();
     }
 
-    //EFFECTS: Main loop of the application, displays options and processes user input until the user exits.
-    // runs the application
-    public void run() {
-        System.out.println("Welcome to Business Tracker App!");
-
+    private void runBusinessTrackerApp() {
         boolean keepRunning = true;
+        String command;
+
         while (keepRunning) {
-            displayOptions();
+            displayMenu();
+            command = scanner.next();
+            command = command.toLowerCase();
 
-            int option = scanner.nextInt();
-            scanner.nextLine();
-
-            if (option == 1) {
-                addProduct();
-            } else if (option == 2) {
-                recordSale();
-            } else if (option == 3) {
-                viewInventory();
-            } else if (option == 4) {
-                viewFinancialSummary();
-            } else if (option == 5) {
+            if (command.equals("q")) {
                 keepRunning = false;
-                System.out.println("Exiting Business Tracker App...");
+            } else if (command.equals("s")) {
+                saveData();
+            } else if (command.equals("l")) {
+                loadData();
             } else {
-                System.out.println("Invalid option, please try again.");
+                processCommand(command);
             }
         }
+
+        System.out.println("Exiting Business Tracker App...");
     }
 
-   // EFFECTS: Displays the menu options to the user.
-    private void displayOptions() {
-        System.out.println("\nOptions:");
+    private void displayMenu() {
+        System.out.println("\nSelect from:");
         System.out.println("1 - Add a product");
         System.out.println("2 - Record a sale");
         System.out.println("3 - View inventory");
         System.out.println("4 - View financial summary");
-        System.out.println("5 - Exit");
+        System.out.println("s - Save data to file");
+        System.out.println("l - Load data from file");
+        System.out.println("q - Quit");
         System.out.print("Enter option: ");
     }
 
-    //MODIFIES: this.inventory, this.financials
-    //EFFECTS: Prompts user to add a product, updates inventory and financial records accordingly.
+    private void processCommand(String command) {
+        switch (command) {
+            case "1":
+                addProduct();
+                break;
+            case "2":
+                recordSale();
+                break;
+            case "3":
+                viewInventory();
+                break;
+            case "4":
+                viewFinancialSummary();
+                break;
+            default:
+                System.out.println("Invalid option, please try again.");
+                break;
+        }
+    }
+
     private void addProduct() {
         System.out.print("Enter product name: ");
-        String name = scanner.nextLine();
-
+        String name = scanner.next();
         System.out.print("Enter purchase price: ");
         double purchasePrice = scanner.nextDouble();
-
         System.out.print("Enter selling price: ");
         double sellingPrice = scanner.nextDouble();
-        scanner.nextLine(); // Consume newline
-
         Product product = new Product(name, purchasePrice, sellingPrice, true);
         inventory.addProduct(product);
         financials.recordExpense(purchasePrice);
         System.out.println("Product added successfully.");
-
-        viewInventory();
     }
 
-    //MODIFIES: this.inventory, this.financials
-    //EFFECTS: Prompts user to record a sale, updates inventory and financial records accordingly.
     private void recordSale() {
         System.out.print("Enter product ID: ");
         int productId = scanner.nextInt();
-        scanner.nextLine(); // Consume newline
-
         Product product = inventory.findProductById(productId);
         if (product != null && product.isAvailable()) {
             System.out.print("Enter selling price: ");
             double sellingPrice = scanner.nextDouble();
-            scanner.nextLine();
-
             Sale sale = new Sale(product, sellingPrice, "cash");
+            inventory.sellProduct(productId);
             financials.recordSale(sale, product.getPurchasePrice());
             System.out.println("Sale recorded successfully.");
-
-            viewFinancialSummary();
         } else {
             System.out.println("Product not found or is not available.");
         }
     }
 
-    //EFFECTS: Displays all available products in the inventory.
     private void viewInventory() {
         System.out.println("Available Products:");
         for (Product product : inventory.getAvailableProducts()) {
@@ -110,12 +119,31 @@ public class BusinessTrackerApp {
         }
     }
 
-    //EFFECTS: Displays a summary of financial records.
     private void viewFinancialSummary() {
         System.out.println(financials.getFinancialSummary());
     }
+
+    private void saveData() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(inventory, financials);
+            jsonWriter.close();
+            System.out.println("Data saved to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    private void loadData() {
+        try {
+            jsonReader.read(inventory, financials);
+            System.out.println("Data loaded from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
+    public static void main(String[] args) {
+        new BusinessTrackerApp();
+    }
 }
-
-
-
-

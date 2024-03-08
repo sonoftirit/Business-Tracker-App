@@ -49,5 +49,11 @@ As a user, I want to be able to mark a product as sold, record the selling price
 - **Analyzing Financial Summary**:
 As a user, I want to be able to view a financial summary of my business, including total earnings, total expenses, 
 and current balance, to understand the financial health of my business at any given time.
+- **Saving The Application**:
+As a user, I want to have the option to save the entire state of my Business Tracker App to a file so that I can resume 
+my work later.
+- **Loading The Application**:
+I want to have the option to load the state of my Business Tracker App from a file so that 
+I can continue where I left off.
 
   

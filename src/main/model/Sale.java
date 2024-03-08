@@ -1,7 +1,9 @@
 package model;
 
+import org.json.JSONObject;
+import persistence.Writable;
 
-public class Sale {
+public class Sale implements Writable {
     private Product product;
     private double sellingPrice;
     private String paymentMethod;
@@ -33,6 +35,15 @@ public class Sale {
     //EFFECTS: Returns the payment method used for this sale.
     public String getPaymentMethod() {
         return paymentMethod;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("product", product.toJson());
+        json.put("sellingPrice", sellingPrice);
+        json.put("paymentMethod", paymentMethod);
+        return json;
     }
 
 }
