@@ -1,0 +1,34 @@
+{
+    "financials": {
+        "totalEarnings": 30,
+        "totalProfit": 15,
+        "totalExpenses": 0,
+        "sales": [{
+            "product": {
+                "isAvailable": false,
+                "sellingPrice": 30,
+                "name": "Test Product 2",
+                "id": 2,
+                "purchasePrice": 15
+            },
+            "sellingPrice": 30,
+            "paymentMethod": "cash"
+        }]
+    },
+    "inventory": {"products": [
+        {
+            "isAvailable": true,
+            "sellingPrice": 40,
+            "name": "Test Product 1",
+            "id": 1,
+            "purchasePrice": 20
+        },
+        {
+            "isAvailable": false,
+            "sellingPrice": 30,
+            "name": "Test Product 2",
+            "id": 2,
+            "purchasePrice": 15
+        }
+    ]}
+}

@@ -56,4 +56,27 @@ my work later.
 I want to have the option to load the state of my Business Tracker App from a file so that 
 I can continue where I left off.
 
+## Usage Instructions for Grader
+
+- **Adding a Product:** Click the 'Add Product' button and fill in the product details in the dialog box that appears.
+- **Recording a Sale:** Click the 'Record Sale' button, enter the product ID, selling price, and select the payment method in the dialog box.
+- **Viewing Inventory:** Click the 'View Inventory' button to display a list of all the products.
+- **Viewing Financial Summary:** Click the 'View Financial Summary' button to see the total earnings, expenses, and profit.
+- **Saving the Application State:** Choose 'Save Data' from the main window to save the current state to a file.
+- **Loading the Application State:** Choose 'Load Data' from the main window to load a previously saved state from a file.
+
+## Visual Component
+
+- The application displays a custom logo at the top of the main window. This logo represents the Business Tracker App.
+
+## Saving and Loading Data
+
+- **To save the state of the application to a file:** Click the 'Save Data' button, and choose a destination where you want to save the file.
+- **To load the state of the application from a file:** Click the 'Load Data' button, and select the file you want to load.
+
+Please note, closing the application does not automatically save the data. Ensure you save your work before closing the app.
+
+
+Thank you for using Business Tracker App!
+
   
