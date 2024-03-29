@@ -35,6 +35,7 @@ public class BusinessTrackerGUI extends JFrame {
         setLocationRelativeTo(null);
     }
 
+    @SuppressWarnings("methodlength")
     private void initializeComponents() {
         productListModel = new DefaultListModel<>();
         productList = new JList<>(productListModel);
@@ -144,6 +145,7 @@ public class BusinessTrackerGUI extends JFrame {
     // EFFECTS: Records a sale of the specified product with the given selling price and payment method,
     // marks the product as sold in the inventory, updates the financials,
     // and removes the product from the product list model.
+    @SuppressWarnings("methodlength")
     private void recordSale() {
         JTextField productIdField = new JTextField(10);
         JTextField sellingPriceField = new JTextField(10);
