@@ -77,12 +77,21 @@ I can continue where I left off.
 Please note, closing the application does not automatically save the data. Ensure you save your work before closing the app.
 
 ## Phase 4 Task 2
+- **Here is a sample of my applications event log, when application is closed, an event log similar to below will be printed to console**
 - Mon Apr 08 05:35:37 PDT 2024
   Added product: ps4
 - Mon Apr 08 05:35:46 PDT 2024
   Added product: xbox
 - Mon Apr 08 05:35:51 PDT 2024
   Sale recorded: xbox, Amount: 150.0, Payment Method: Cash
+
+## Phase 4 Task 3 
+UML Diagram is added to root of the project as a PDF 
+
+Reflecting on the UML class diagram for the BusinessTrackerApp project, one of the refactoring opportunities could be used
+to improve the design and maintainability of the application; there seems to be a significant amount of responsibility placed on the BusinessTrackerApp class, 
+potentially making it a God object. To adhere to the Single Responsibility Principle, the functionality within BusinessTrackerApp could be refactored into separate controller classes, 
+each handling a specific aspect of the application, such as product management, sales recording, and financial reporting.
 
 
 Thank you for using Business Tracker App!
