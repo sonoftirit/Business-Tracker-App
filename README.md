@@ -86,7 +86,7 @@ Please note, closing the application does not automatically save the data. Ensur
   Sale recorded: xbox, Amount: 150.0, Payment Method: Cash
 
 ## Phase 4 Task 3 
-UML Diagram is added to root of the project as a PDF 
+UML Diagram is added to root of the project as a png and also to image package.
 
 Reflecting on the UML class diagram for the BusinessTrackerApp project, one of the refactoring opportunities could be used
 to improve the design and maintainability of the application; there seems to be a significant amount of responsibility placed on the BusinessTrackerApp class, 
