@@ -22,6 +22,7 @@ public class Inventory implements Writable {
     //EFFECTS: Adds the given product to the inventory.
     public void addProduct(Product product) {
         products.add(product);
+        EventLog.getInstance().logEvent(new Event("Added product: " + product.getName()));
     }
 
     // EFFECTS: Returns the product with the given productId if it exists in the inventory;
@@ -89,6 +90,7 @@ public class Inventory implements Writable {
             }
         }
         return false;
+
     }
 
     @Override

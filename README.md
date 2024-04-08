@@ -76,6 +76,14 @@ I can continue where I left off.
 
 Please note, closing the application does not automatically save the data. Ensure you save your work before closing the app.
 
+## Phase 4 Task 2
+- Mon Apr 08 05:35:37 PDT 2024
+  Added product: ps4
+- Mon Apr 08 05:35:46 PDT 2024
+  Added product: xbox
+- Mon Apr 08 05:35:51 PDT 2024
+  Sale recorded: xbox, Amount: 150.0, Payment Method: Cash
+
 
 Thank you for using Business Tracker App!
 

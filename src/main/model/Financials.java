@@ -14,6 +14,7 @@ public class Financials implements Writable {
     private double totalExpenses; // total spendings on products
     private double totalProfit;  // Profit that has been made
 
+
     // EFFECTS; constructs list to list all the transactions, total earnings,
     // total expenses, total profit starting and initlazing with 0 dollars.
     public Financials() {
@@ -32,6 +33,8 @@ public class Financials implements Writable {
         totalEarnings += sale.getSellingPrice();
         double profit = sale.getSellingPrice() - purchasePrice;
         totalProfit += profit;
+        EventLog.getInstance().logEvent(new Event("Sale recorded: " + sale.getProduct().getName()
+                + ", Amount: " + sale.getSellingPrice() + ", Payment Method: " + sale.getPaymentMethod()));
     }
 
     public void recordExpense(double amount) {

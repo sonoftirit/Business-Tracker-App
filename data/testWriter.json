@@ -8,7 +8,7 @@
                 "isAvailable": false,
                 "sellingPrice": 30,
                 "name": "Test Product 2",
-                "id": 2,
+                "id": 10,
                 "purchasePrice": 15
             },
             "sellingPrice": 30,
@@ -20,14 +20,14 @@
             "isAvailable": true,
             "sellingPrice": 40,
             "name": "Test Product 1",
-            "id": 1,
+            "id": 9,
             "purchasePrice": 20
         },
         {
             "isAvailable": false,
             "sellingPrice": 30,
             "name": "Test Product 2",
-            "id": 2,
+            "id": 10,
             "purchasePrice": 15
         }
     ]}

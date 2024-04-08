@@ -6,6 +6,8 @@ import model.Product;
 import model.Sale;
 import persistence.JsonReader;
 import persistence.JsonWriter;
+import model.Event;
+import model.EventLog;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -42,6 +44,7 @@ public class BusinessTrackerApp {
             command = command.toLowerCase();
 
             if (command.equals("q")) {
+                printEventsOnQuit();
                 keepRunning = false;
             } else if (command.equals("s")) {
                 saveData();
@@ -153,6 +156,13 @@ public class BusinessTrackerApp {
             System.out.println("Data loaded from " + JSON_STORE);
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
+    private void printEventsOnQuit() {
+        System.out.println("\nEvents logged:");
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event);
         }
     }
 

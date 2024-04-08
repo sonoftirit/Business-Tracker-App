@@ -6,6 +6,11 @@ import model.Product;
 import model.Sale;
 import persistence.JsonReader;
 import persistence.JsonWriter;
+import model.Event;
+import model.EventLog;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+
 
 import javax.swing.*;
 import java.awt.*;
@@ -33,7 +38,19 @@ public class BusinessTrackerGUI extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(800, 600);
         setLocationRelativeTo(null);
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                EventLog eventLog = EventLog.getInstance();
+                for (Event event : eventLog) {
+                    System.out.println(event);
+                }
+            }
+        });
+
     }
+
 
     @SuppressWarnings("methodlength")
     private void initializeComponents() {
@@ -250,4 +267,5 @@ public class BusinessTrackerGUI extends JFrame {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new BusinessTrackerGUI().setVisible(true));
     }
+
 }

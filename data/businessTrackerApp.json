@@ -1,52 +1,39 @@
 {
     "financials": {
-        "totalEarnings": 80,
-        "totalProfit": 60,
+        "totalEarnings": 100,
+        "totalProfit": 90,
         "totalExpenses": 50,
-        "sales": [
-            {
-                "product": {
-                    "isAvailable": false,
-                    "sellingPrice": 10,
-                    "name": "a",
-                    "id": 1,
-                    "purchasePrice": 10
-                },
-                "sellingPrice": 30,
-                "paymentMethod": "cash"
+        "sales": [{
+            "product": {
+                "isAvailable": false,
+                "sellingPrice": 100,
+                "name": "1",
+                "id": 1,
+                "purchasePrice": 10
             },
-            {
-                "product": {
-                    "isAvailable": false,
-                    "sellingPrice": 20,
-                    "name": "b",
-                    "id": 2,
-                    "purchasePrice": 10
-                },
-                "sellingPrice": 50,
-                "paymentMethod": "cash"
-            }
-        ]
+            "sellingPrice": 100,
+            "paymentMethod": "Cash"
+        }]
     },
     "inventory": {"products": [
         {
             "isAvailable": false,
-            "sellingPrice": 10,
-            "name": "a",
+            "sellingPrice": 100,
+            "name": "1",
             "id": 1,
             "purchasePrice": 10
         },
         {
-            "isAvailable": false,
-            "sellingPrice": 20,
-            "name": "b",
+            "isAvailable": true,
+            "sellingPrice": 100,
+            "name": "2",
             "id": 2,
             "purchasePrice": 10
         },
         {
             "isAvailable": true,
-            "sellingPrice": 50,
-            "name": "c",
+            "sellingPrice": 300,
+            "name": "3",
             "id": 3,
             "purchasePrice": 30
         }
