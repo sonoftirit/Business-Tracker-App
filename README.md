@@ -76,7 +76,7 @@ I can continue where I left off.
 
 Please note, closing the application does not automatically save the data. Ensure you save your work before closing the app.
 
-## Phase 4 Task 2
+## Event Log
 - **Here is a sample of my applications event log, when application is closed, an event log similar to below will be printed to console**
 - Mon Apr 08 05:35:37 PDT 2024
   Added product: ps4
@@ -85,7 +85,7 @@ Please note, closing the application does not automatically save the data. Ensur
 - Mon Apr 08 05:35:51 PDT 2024
   Sale recorded: xbox, Amount: 150.0, Payment Method: Cash
 
-## Phase 4 Task 3 
+## UML Diagram 
 UML Diagram is added to root of the project as a png and also to image package.
 
 Reflecting on the UML class diagram for the BusinessTrackerApp project, one of the refactoring opportunities could be used
