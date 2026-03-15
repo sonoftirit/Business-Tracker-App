@@ -1,2 +1,4 @@
-*.class
-workspace.xml
+.DS_Store
+.Rhistory
+out/
+.idea/
